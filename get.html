@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fish Ocean: a real clownfish that lives on your desktop</title>
+<meta name="description" content="A clownfish lives in a coral reef behind your windows. Free on Mac and Windows.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A real clownfish that lives on your desktop">
+<meta property="og:description" content="Fish Ocean: a living coral reef behind your windows. Free on Mac and Windows.">
+<meta property="og:image" content="https://amityazdan.github.io/fishocean/img/hero-day.jpg">
+<link rel="preload" as="image" href="img/hero-poster.jpg">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png">
+<style>
+  main{max-width:880px;padding-top:32px}
+  header{margin-bottom:18px}
+  h1{font-size:34px;line-height:1.2}
+  .lead{font-size:20px;line-height:1.5;margin:0 0 18px;color:var(--muted)}
+  .hero{margin:22px 0 0}
+  .hero video{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;background:#0b3a4f;box-shadow:0 10px 30px rgba(0,30,50,.18)}
+  .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:6px 0 8px}
+  .cta a{display:block;line-height:0}
+  .cta img{height:52px;width:auto;display:block}
+  .note{color:var(--muted);font-size:15px;margin:4px 0 0}
+  .cta .badge-dark{display:none}
+  @media (prefers-color-scheme:dark){.cta .badge-light{display:none}.cta .badge-dark{display:block}}
+  .phone{display:none;background:var(--card);border-radius:14px;padding:16px 20px;margin:0 0 20px;box-shadow:0 4px 16px rgba(0,30,50,.08)}
+  .phone p{margin:0 0 12px}
+  .phone strong{font-size:19px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.secondary{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  #copied{color:var(--muted);font-size:15px;align-self:center}
+  ul.feat{list-style:none;padding:0;margin:30px 0 0}
+  ul.feat li{margin:0 0 14px;padding-left:30px;position:relative}
+  ul.feat li::before{content:"🐠";position:absolute;left:0;top:0}
+  ul.feat b{display:block}
+  footer a{color:var(--muted)}
+  body.is-phone .phone{display:block}
+  @media (max-width:600px){main{padding-top:20px}h1{font-size:26px}.lead{font-size:17px}header img{width:56px;height:56px}.cta img{height:46px}}
+</style>
+</head><body><main>
+
+<header><img src="icon.png" alt="" width="72" height="72"><div><h1>A real clownfish that lives on your desktop</h1></div></header>
+<p class="lead">It swims in a living coral reef behind your windows, and its day follows yours. Free on Mac &amp; Windows.</p>
+
+<div class="phone" id="phone">
+  <p><strong>Fish Ocean runs on your computer.</strong><br>Send yourself the link and open it on your Mac or Windows PC.</p>
+  <div class="btns">
+    <a class="btn primary" id="mail" href="#">Email me the link</a>
+    <button class="btn secondary" id="copy" type="button">Copy link</button>
+    <span id="copied" hidden>Copied</span>
+  </div>
+</div>
+
+<div class="cta" id="cta">
+  <a id="mac" href="https://apps.apple.com/app/apple-store/id6816492901?pt=125300087&amp;ct=none&amp;mt=8" aria-label="Download Fish Ocean on the Mac App Store">
+    <img class="badge-light" src="img/badge-mac-black.svg" alt="Download on the Mac App Store" width="156" height="52">
+    <img class="badge-dark" src="img/badge-mac-white.svg" alt="Download on the Mac App Store" width="156" height="52">
+  </a>
+  <a id="win" href="https://apps.microsoft.com/detail/9MXZR9DR9P82?cid=none" aria-label="Get Fish Ocean from the Microsoft Store">
+    <img class="badge-light" src="img/badge-ms-dark.svg" alt="Get it from Microsoft" width="146" height="52">
+    <img class="badge-dark" src="img/badge-ms-light.svg" alt="Get it from Microsoft" width="146" height="52">
+  </a>
+</div>
+<p class="note">Free, with a one-time Full Ocean unlock ($2.99 in the US). macOS 13 or later · Windows 10 (2004) or 11.</p>
+
+<figure class="hero"><video src="img/hero.mp4" poster="img/hero-poster.jpg" width="1600" height="1000" autoplay muted loop playsinline preload="none" aria-label="A young clownfish swimming over its home reef"></video></figure>
+
+<ul class="feat">
+  <li><b>It grows up with you.</b>Your clownfish starts small and slowly grows over about six months.</li>
+  <li><b>Name it and feed it.</b>Give it a pinch of flakes from its menu and it swims up to eat. It isn't a looped video: the fish decides where to swim.</li>
+  <li><b>Friends' fish visit.</b>Add a friend with your fish's code, from Mac or Windows. A friend with Full Ocean can bring their fish to swim and play in your ocean.</li>
+  <li><b>The Open Ocean.</b>Turn it on and fish from other countries pass by to say hello. Only fish names are shown.</li>
+</ul>
+
+<footer>
+  <a href="index.html">More about Fish Ocean</a> · <a href="privacy.html">Privacy</a> (this page counts anonymous visits and clicks per ad link; no cookies) · © 2026 A.M.Y.Z
+</footer>
+
+<script>
+(function () {
+  var GO = "https://fishocean-go.fishocean-relay.workers.dev/e";
+  var BASE = "https://amityazdan.github.io/fishocean/get.html";
+  var raw = "";
+  try { raw = (new URLSearchParams(location.search).get("src") || "").toLowerCase(); } catch (e) {}
+  var src = /^[a-z0-9_-]{1,40}$/.test(raw) ? raw : "none";
+
+  var ua = navigator.userAgent || "";
+  var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; // iPad asking for the desktop site
+  var plat = /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || touchMac ? "phone"
+           : /Windows/.test(ua) ? "windows"
+           : /Macintosh|Mac OS X/.test(ua) ? "mac" : "other";
+
+  function send(e) {
+    try {
+      var body = JSON.stringify({ e: e, src: src, p: plat });
+      if (navigator.sendBeacon && navigator.sendBeacon(GO, new Blob([body], { type: "text/plain" }))) return;
+      fetch(GO, { method: "POST", body: body, keepalive: true, mode: "cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
+    } catch (err) {}
+  }
+
+  var mac = document.getElementById("mac"), win = document.getElementById("win");
+  mac.href = "https://apps.apple.com/app/apple-store/id6816492901?pt=125300087&ct=" + src + "&mt=8";
+  win.href = "https://apps.microsoft.com/detail/9MXZR9DR9P82?cid=" + src;
+  if (plat === "windows") mac.parentNode.insertBefore(win, mac);
+  mac.addEventListener("click", function () { send("click_mac"); });
+  win.addEventListener("click", function () { send("click_win"); });
+
+  var tail = src.slice(0, 35);
+  var mailUrl = BASE + "?src=" + tail + "-mail";
+  var shareUrl = BASE + "?src=" + tail + "-link";
+  var mail = document.getElementById("mail");
+  mail.href = "mailto:?subject=" + encodeURIComponent("Fish Ocean for my computer") +
+    "&body=" + encodeURIComponent("A real clownfish that lives on your desktop. Free on Mac & Windows. Open this on your computer:\n\n" + mailUrl + "\n");
+  mail.addEventListener("click", function () { send("mail"); });
+
+  var copy = document.getElementById("copy"), copied = document.getElementById("copied");
+  if (navigator.share) copy.textContent = "Share link";
+  copy.addEventListener("click", function () {
+    send("copy");
+    if (navigator.share) {
+      navigator.share({ title: "Fish Ocean", text: "A real clownfish that lives on your desktop", url: shareUrl }).catch(function () {});
+      return;
+    }
+    function done() { copied.hidden = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(done, function () { prompt("Copy this link:", shareUrl); });
+    } else { prompt("Copy this link:", shareUrl); }
+  });
+
+  if (plat === "phone") document.body.classList.add("is-phone");
+  if (matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var v = document.querySelector("video"); v.removeAttribute("autoplay");
+  }
+  send("view");
+})();
+</script>
+</main></body></html>
